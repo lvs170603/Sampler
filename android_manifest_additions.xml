@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AndroidManifest.xml additions needed for file access & audio.
+  Merge these into your android/app/src/main/AndroidManifest.xml
+
+  Place the <uses-permission> tags OUTSIDE <application> tag.
+  Place the provider inside <application>.
+-->
+
+<!-- Required for reading audio files from external storage (Android 13+) -->
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+
+<!-- For Android 12 and below -->
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+    android:maxSdkVersion="32"/>
+
+<!--
+  For file_picker to work correctly on Android, also add inside <application>:
+
+  <provider
+      android:name="androidx.core.content.FileProvider"
+      android:authorities="${applicationId}.fileprovider"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/file_paths"/>
+  </provider>
+-->
